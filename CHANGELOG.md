@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.15.2] 20206-11-30
+
+### Fixed
+
+- [TD-8514] Bump versions
+
 ## [8.15.1] 2026-11-25
 
 ### Changed
