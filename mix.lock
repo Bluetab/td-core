@@ -33,7 +33,7 @@
   "redix": {:hex, :redix, "1.5.2", "ab854435a663f01ce7b7847f42f5da067eea7a3a10c0a9d560fa52038fd7ab48", [:mix], [{:castore, "~> 0.1.0 or ~> 1.0", [hex: :castore, repo: "hexpm", optional: true]}, {:nimble_options, "~> 0.5.0 or ~> 1.0", [hex: :nimble_options, repo: "hexpm", optional: false]}, {:telemetry, "~> 0.4.0 or ~> 1.0", [hex: :telemetry, repo: "hexpm", optional: false]}], "hexpm", "78538d184231a5d6912f20567d76a49d1be7d3fca0e1aaaa20f4df8e1142dcb8"},
   "saxy": {:hex, :saxy, "1.6.0", "02cb4e9bd045f25ac0c70fae8164754878327ee393c338a090288210b02317ee", [:mix], [], "hexpm", "ef42eb4ac983ca77d650fbdb68368b26570f6cc5895f0faa04d34a6f384abad3"},
   "ssl_verify_fun": {:hex, :ssl_verify_fun, "1.1.9", "4ff292dc16e728fde1235cf5fa6bcd3ca01864004526f71a4a70935509d1a7f1", [:make, :mix, :rebar3], [], "hexpm", "19f24ad715ef6255d530b2f0db8b2d2191ae435b6527234e943f523e84ed0895"},
-  "td_cache": {:git, "https://github.com/Bluetab/td-cache.git", "f8ab38b1a8cfa756027639eb675e6959e07ec5b0", [tag: "8.15.1"]},
+  "td_cache": {:git, "https://github.com/Bluetab/td-cache.git", "dccc453d873f7377a050e8eeb0ee8cdaed789302", [tag: "8.15.2"]},
   "td_cluster": {:git, "https://github.com/Bluetab/td-cluster.git", "4f2f8c3be453e1cb1a5a9115d4124021fb58c379", [tag: "8.15.1"]},
   "td_df_lib": {:git, "https://github.com/Bluetab/td-df-lib.git", "bb7059753eb2a0b65a5ce7a0905d3f856c093e82", [tag: "8.15.1"]},
   "telemetry": {:hex, :telemetry, "1.4.3", "d0333fa869361e6833d6ff8e806ff4d8553fe1332fcce0af86c7381951a1dc2f", [:rebar3], [], "hexpm", "17a63581cf2e832a238287f5fe6811e8ca1f333249f1376ad653164a3c4770d4"},
