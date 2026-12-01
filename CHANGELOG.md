@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.15.3] 2026-12-01
+
+### Changed
+
+- [TD-8673] Pin `td_cache` to tag 8.15.3 and `td_cluster` and `td_df_lib` to tag 8.15.2, and remove the `override` on `td_cache`, which is no longer needed because `td_core` and `td_df_lib` now pin the same `td_cache`
+
 ## [8.15.2] 2026-11-30
 
 ### Fixed
