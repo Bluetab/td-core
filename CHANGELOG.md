@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- [TD-8809] Point `td_cache` and `td_df_lib` dependencies to their `feature/td-8809` branches
+
 ## [8.15.3] 2026-12-01
 
 ### Changed
