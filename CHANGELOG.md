@@ -6,6 +6,29 @@
 
 - [TD-8777] Add `TdCore.XLSX.UploadRecovery` to mark as failed the uploads orphaned by a restart or an Oban timeout
 
+## [8.15.3] 2026-12-01
+
+### Changed
+
+- [TD-8673] Pin `td_cache` to tag 8.15.3 and `td_cluster` and `td_df_lib` to tag 8.15.2, and remove the `override` on `td_cache`, which is no longer needed because `td_core` and `td_df_lib` now pin the same `td_cache`
+
+## [8.15.2] 2026-11-30
+
+### Fixed
+
+- [TD-8514] Bump versions
+
+## [8.15.1] 2026-11-25
+
+### Changed
+
+- [TD-8673] Update Mix dependencies: `plug` to 1.20, `guardian` to 2.5, and `td_cluster`, `td_cache` and `td_df_lib` to 8.15.1, with matching lockfile updates
+
+### Fixed
+
+- [TD-8673] Update `ecto` to 3.14.3 in the lockfile, which fixes CVE-2026-118391 (unbounded query cache growth)
+- [TD-8673] Remove unused entries from `mix.lock` (`db_connection`, `ecto_sql`, `metrics`, `oban` and `unicode_util_compat`). `db_connection` 2.9.0 had CVE-2026-133555, and the `hex_audit` job failed on it
+
 ## [8.15.0] 2026-11-25
 
 ### Changed
