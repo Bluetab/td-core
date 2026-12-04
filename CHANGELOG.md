@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- [TD-8772] Update td-cache and td-df-lib versions
+
 ## [8.15.3] 2026-12-01
 
 ### Changed
