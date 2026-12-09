@@ -1,5 +1,16 @@
 # Changelog
 
+## [8.15.4] 2026-12-09
+
+### Changed
+
+- [TD-8772] Update `td_cache` to tag `8.15.4` and `td_df_lib` to tag `8.15.3`
+
+### Dependencies and vulnerabilities updates
+
+- [TD-8810]
+  - `saxy`: 1.6.0 -> 1.7.0
+
 ## [8.15.3] 2026-12-01
 
 ### Changed
