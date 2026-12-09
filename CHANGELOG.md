@@ -2,9 +2,9 @@
 
 ## [Unreleased]
 
-### Added
+### Fixed
 
-- [TD-8777] Add `TdCore.XLSX.UploadRecovery` to mark as failed the uploads orphaned by a restart or an Oban timeout
+- [TD-8777] fix excel unfinished upload
 
 ## [8.15.3] 2026-12-01
 
