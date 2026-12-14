@@ -8,9 +8,10 @@ defmodule TdCore.Application do
   @impl true
   def start(_type, _args) do
     children =
-      :td_core
-      |> Application.get_env(TdCore.Search.Cluster)
-      |> workers()
+      [{Task.Supervisor, name: TdCore.XLSX.TaskSupervisor}] ++
+        (:td_core
+         |> Application.get_env(TdCore.Search.Cluster)
+         |> workers())
 
     # See https://hexdocs.pm/elixir/Supervisor.html
     # for other strategies and supported options
