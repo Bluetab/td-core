@@ -134,6 +134,48 @@ defmodule TdCore.XLSX.ReaderTest do
     end
   end
 
+  describe "open/1" do
+    test "opens a valid xlsx file" do
+      assert {:ok, %XlsxReader.Package{}} =
+               "upload_tiny"
+               |> xlsx_path()
+               |> Reader.open()
+    end
+
+    test "returns the invalid zip file error for an empty file" do
+      path = tmp_xlsx_path()
+      File.write!(path, "")
+      on_exit(fn -> File.rm(path) end)
+
+      assert {:error, "invalid zip file"} = Reader.open(path)
+    end
+
+    test "returns the invalid zip file error for a file that is not a zip archive" do
+      assert {:error, "invalid zip file"} =
+               "invalid"
+               |> xlsx_path()
+               |> Reader.open()
+    end
+
+    test "passes other errors through unchanged" do
+      assert {:error, "file not found"} = Reader.open(tmp_xlsx_path())
+    end
+
+    test "does not swallow a FunctionClauseError raised outside the zip error translation" do
+      assert_raise FunctionClauseError, fn -> Reader.open(nil) end
+    end
+  end
+
+  describe "read/1 on an empty file" do
+    test "returns :invalid_format" do
+      path = tmp_xlsx_path()
+      File.write!(path, "")
+      on_exit(fn -> File.rm(path) end)
+
+      assert {:error, :invalid_format} = Reader.read(path)
+    end
+  end
+
   describe "error handling and edge cases" do
     test "handles malformed XLSX files gracefully" do
       assert {:error, :invalid_format} =
