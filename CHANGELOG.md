@@ -1,10 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [8.15.7] 2026-12-17
 
 ### Changed
 
-- [TD-8809] Point `td_cache` and `td_df_lib` dependencies to their `feature/td-8809` branches
+- [TD-8809] Update `td_cache` to 8.15.6 and `td_df_lib` to 8.15.5, which accept fixed-list values written in any active language
 
 ## [8.15.6] 2026-12-14
 
