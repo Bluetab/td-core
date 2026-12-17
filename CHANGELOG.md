@@ -1,5 +1,26 @@
 # Changelog
 
+## [8.15.6] 2026-12-14
+
+### Fixed
+
+- [TD-8777]
+  - Add `TdCore.XLSX.UploadLifecycle`, which runs an XLSX upload with a time limit (`config :td_core, TdCore.XLSX.UploadLifecycle, timeout: ms`, 2 hours by default), marks it as `FAILED` in td-audit when it takes longer or exits, and deletes its file when it ends
+  - Add `TdCore.XLSX.UploadReconciler`, which services call once on startup to close as `FAILED` the uploads that a restart left `executing`, cancel their Oban job and delete their file
+  - Start `TdCore.XLSX.TaskSupervisor` in the application of every service that depends on td-core
+
+## [8.15.5] 2026-12-14
+
+### Changed
+
+- [TD-8673] Update `td_cache` to tag `8.15.5` and `td_df_lib` to tag `8.15.4`
+
+### Dependencies and vulnerabilities updates
+
+- [TD-8673]
+  - `decimal`: 3.2.0 -> 3.2.1 (fixes CVE-2026-137152)
+  - `nimble_csv`: 1.2.0 -> 1.3.1 (fixes CVE-2026-143855)
+
 ## [8.15.4] 2026-12-09
 
 ### Changed
