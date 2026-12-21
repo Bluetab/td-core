@@ -4,17 +4,68 @@
 
 ### Changed
 
-- [TD-7888] Allow XLSX uploads to specify a target status while preserving `auto_publish` compatibility.
+- [TD-7888] `TdCore.XLSX.UploadWorker` passes `to_status` (`draft`, `pending_approval` or `published`) from the upload options to the bulk load. A missing or unknown `to_status` falls back to `auto_publish`, which maps `"true"` to `published` and everything else to `draft`
+
+## [8.15.7] 2026-12-17
+
+### Changed
+
+- [TD-8809] Update `td_cache` to 8.15.6 and `td_df_lib` to 8.15.5, which accept fixed-list values written in any active language
+
+## [8.15.6] 2026-12-14
+
+### Fixed
+
+- [TD-8777]
+  - Add `TdCore.XLSX.UploadLifecycle`, which runs an XLSX upload with a time limit (`config :td_core, TdCore.XLSX.UploadLifecycle, timeout: ms`, 2 hours by default), marks it as `FAILED` in td-audit when it takes longer or exits, and deletes its file when it ends
+  - Add `TdCore.XLSX.UploadReconciler`, which services call once on startup to close as `FAILED` the uploads that a restart left `executing`, cancel their Oban job and delete their file
+  - Start `TdCore.XLSX.TaskSupervisor` in the application of every service that depends on td-core
+
+## [8.15.5] 2026-12-14
+
+### Changed
+
+- [TD-8673] Update `td_cache` to tag `8.15.5` and `td_df_lib` to tag `8.15.4`
+
+### Dependencies and vulnerabilities updates
+
+- [TD-8673]
+  - `decimal`: 3.2.0 -> 3.2.1 (fixes CVE-2026-137152)
+  - `nimble_csv`: 1.2.0 -> 1.3.1 (fixes CVE-2026-143855)
+
+## [8.15.4] 2026-12-09
+
+### Changed
+
+- [TD-8772] Update `td_cache` to tag `8.15.4` and `td_df_lib` to tag `8.15.3`
+
+### Dependencies and vulnerabilities updates
+
+- [TD-8810]
+  - `saxy`: 1.6.0 -> 1.7.0
+
+## [8.15.3] 2026-12-01
+
+### Changed
+
+- [TD-8673] Pin `td_cache` to tag 8.15.3 and `td_cluster` and `td_df_lib` to tag 8.15.2, and remove the `override` on `td_cache`, which is no longer needed because `td_core` and `td_df_lib` now pin the same `td_cache`
+
+## [8.15.2] 2026-11-30
+
+### Fixed
+
+- [TD-8514] Bump versions
 
 ## [8.15.1] 2026-11-25
 
 ### Changed
 
-- [TD-8673] Update dependencies.
+- [TD-8673] Update Mix dependencies: `plug` to 1.20, `guardian` to 2.5, and `td_cluster`, `td_cache` and `td_df_lib` to 8.15.1, with matching lockfile updates
 
 ### Fixed
 
-- [TD-8673] Address dependency vulnerabilities and remove unused packages.
+- [TD-8673] Update `ecto` to 3.14.3 in the lockfile, which fixes CVE-2026-118391 (unbounded query cache growth)
+- [TD-8673] Remove unused entries from `mix.lock` (`db_connection`, `ecto_sql`, `metrics`, `oban` and `unicode_util_compat`). `db_connection` 2.9.0 had CVE-2026-133555, and the `hex_audit` job failed on it
 
 ## [8.15.0] 2026-11-25
 
