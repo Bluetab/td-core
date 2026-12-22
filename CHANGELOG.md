@@ -6,6 +6,12 @@
 
 - [TD-7888] `TdCore.XLSX.UploadWorker` passes `to_status` (`draft`, `pending_approval` or `published`) from the upload options to the bulk load. A missing or unknown `to_status` falls back to `auto_publish`, which maps `"true"` to `published` and everything else to `draft`
 
+## [8.15.8] 2026-12-18
+
+### Fixed
+
+- [TD-8679] Add `TdCore.XLSX.Reader.open/1`, which returns `{:error, "invalid zip file"}` for a file that is not a zip archive on OTP 29, as OTP 27 and 28 do. On OTP 29 `xlsx_reader` 0.8.12 raises `FunctionClauseError` for that file. `TdCore.XLSX.Reader.read/1` uses it
+
 ## [8.15.7] 2026-12-17
 
 ### Changed

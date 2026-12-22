@@ -11,12 +11,33 @@ defmodule TdCore.XLSX.Reader do
 
   ## Functions
 
+  - `open/1` - Opens an XLSX file, turning a file that is not a zip archive into
+    `{:error, "invalid zip file"}` on every OTP release.
   - `read/1` - Reads and processes an XLSX file, returning parsed data.
   - `normalize_line_endings/1` - Converts Excel CRLF/CR line endings to LF.
   """
 
+  @doc """
+  Opens an XLSX file with `XlsxReader.open/1`.
+
+  A file that is not a zip archive returns `{:error, "invalid zip file"}`, as it does on
+  OTP 27 and 28. Every other result of `XlsxReader.open/1` is returned unchanged.
+  """
+  def open(path) do
+    XlsxReader.open(path)
+  rescue
+    error in FunctionClauseError ->
+      case error do
+        %FunctionClauseError{module: XlsxReader.ZipArchive, function: :translate_zip_error} ->
+          {:error, "invalid zip file"}
+
+        _ ->
+          reraise error, __STACKTRACE__
+      end
+  end
+
   def read(path) do
-    with {:ok, package} <- XlsxReader.open(path),
+    with {:ok, package} <- open(path),
          sheet_names <- XlsxReader.sheet_names(package) do
       sheet_names
       |> Enum.map(&parse_sheet(&1, package))
