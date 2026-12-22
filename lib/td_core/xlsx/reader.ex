@@ -26,10 +26,6 @@ defmodule TdCore.XLSX.Reader do
   def open(path) do
     XlsxReader.open(path)
   rescue
-    # OTP 29 changed the error shape of `:zip.list_dir/1` for a file that is not a zip archive
-    # to a nested `{:error, {path, {{:file, :position, _}, :einval}}}`. xlsx_reader 0.8.12 has
-    # no `translate_zip_error/1` clause for it and raises. Remove this rescue when xlsx_reader
-    # translates that error itself.
     error in FunctionClauseError ->
       case error do
         %FunctionClauseError{module: XlsxReader.ZipArchive, function: :translate_zip_error} ->
